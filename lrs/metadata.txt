@@ -11,10 +11,10 @@
 [general]
 name=LRS
 qgisMinimumVersion=2.99
-qgisMaximumVersion=3.99
+qgisMaximumVersion=4.99
 description=Linear reference system builder and editor 
 about=The plugin supports calibration, creation of punctual and linear events and calculation of measures for points
-version=1.2.7
+version=1.2.8-qt6
 author=Radim Blazek, Simon South, Christophe Damour
 email=radim.blazek@gmail.com
 

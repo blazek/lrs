@@ -1,3 +1,4 @@
+from qgis.PyQt.QtCore import QMetaType
 # -*- coding: utf-8 -*-
 """
 /***************************************************************************
@@ -48,7 +49,7 @@ class LrsEvents(QObject):
         fixFields(fieldsList)
         provider.addAttributes(fieldsList)
         if errorFieldName:
-            provider.addAttributes([QgsField(errorFieldName, QVariant.String, "string"), ])
+            provider.addAttributes([QgsField(errorFieldName, QMetaType.Type.QString, "string"), ])
         uri = provider.dataSourceUri()
         # debug('uri: %s' % uri)
 
@@ -65,7 +66,7 @@ class LrsEvents(QObject):
         #        QMessageBox.information(self, 'Information', 'Cannot add attribute %s' % field.name())
 
         # if errorFieldName:
-        #    outputLayer.addAttribute(QgsField(errorFieldName, QVariant.String, "string"))
+        #    outputLayer.addAttribute(QgsField(errorFieldName, QMetaType.Type.QString, "string"))
 
         # outputLayer.commitChanges()
 

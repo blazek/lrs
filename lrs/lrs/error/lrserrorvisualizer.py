@@ -1,3 +1,4 @@
+from qgis.core import Qgis
 # -*- coding: utf-8 -*-
 """
 /***************************************************************************
@@ -19,7 +20,7 @@
  *                                                                         *
  ***************************************************************************/
 """
-from PyQt5.QtCore import Qt
+from qgis.PyQt.QtCore import Qt
 from qgis.core import QgsVectorLayer, QgsGeometry, QgsCoordinateTransform, QgsProject, QgsWkbTypes, QgsRectangle
 from qgis.gui import QgsHighlight
 
@@ -50,7 +51,7 @@ class LrsErrorVisualizer(object):
         self.errorHighlight = QgsHighlight(self.mapCanvas, error.geo, layer)
         # highlight point size is hardcoded in QgsHighlight
         self.errorHighlight.setWidth(2)
-        self.errorHighlight.setColor(Qt.yellow)
+        self.errorHighlight.setColor(Qt.GlobalColor.yellow)
         self.errorHighlight.show()
 
     def zoom(self, error, crs):
@@ -62,7 +63,7 @@ class LrsErrorVisualizer(object):
             transform = QgsCoordinateTransform(crs, QgsProject().instance().crs(), QgsProject.instance())
             geo.transform(transform)
 
-        if geo.type() == QgsWkbTypes.PointGeometry:
+        if geo.type() == Qgis.GeometryType.Point:
             p = geo.asPoint()
             bufferCrs = getProjectCrs() if isProjectCrsEnabled() else crs
             b = 2000 if not bufferCrs.isGeographic() else 2000 / 100000  # buffer

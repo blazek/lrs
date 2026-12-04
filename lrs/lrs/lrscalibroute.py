@@ -1,3 +1,4 @@
+from qgis.core import Qgis
 # -*- coding: utf-8 -*-
 """
 /***************************************************************************
@@ -63,29 +64,29 @@ class LrsCalibRoute(LrsRouteBase):
         if self.routeId is None:  # special case
             for line in self.lines:
                 if not line.geo: continue
-                origin = LrsOrigin(QgsWkbTypes.LineGeometry, line.fid)
+                origin = LrsOrigin(Qgis.GeometryType.Line, line.fid)
                 self.errors.append(LrsError(LrsError.NO_ROUTE_ID, line.geo, origins=[origin]))
 
             for point in self.points:
                 if not point.geo: continue
-                origin = LrsOrigin(QgsWkbTypes.PointGeometry, point.fid)
+                origin = LrsOrigin(Qgis.GeometryType.Point, point.fid)
                 self.errors.append(LrsError(LrsError.NO_ROUTE_ID, point.geo, origins=[origin]))
 
                 # in addition it may be without measure
                 if point.measure == None:
-                    origin = LrsOrigin(QgsWkbTypes.PointGeometry, point.fid)
+                    origin = LrsOrigin(Qgis.GeometryType.Point, point.fid)
                     self.errors.append(LrsError(LrsError.NO_MEASURE, point.geo, origins=[origin]))
 
         elif len(self.lines) == 0:  # no lines -> orphan points
             for point in self.points:
                 if not point.geo: continue
-                origin = LrsOrigin(QgsWkbTypes.PointGeometry, point.fid)
+                origin = LrsOrigin(Qgis.GeometryType.Point, point.fid)
                 self.errors.append(
                     LrsError(LrsError.ORPHAN, point.geo, routeId=self.routeId, measure=point.measure, origins=[origin]))
 
                 # in addition it may be without measure
                 if point.measure == None:
-                    origin = LrsOrigin(QgsWkbTypes.PointGeometry, point.fid)
+                    origin = LrsOrigin(Qgis.GeometryType.Point, point.fid)
                     self.errors.append(LrsError(LrsError.NO_MEASURE, point.geo, routeId=self.routeId, origins=[origin]))
 
         else:
@@ -278,7 +279,7 @@ class LrsCalibRoute(LrsRouteBase):
         duplicates.sort(reverse=True)
         for d in duplicates:  # delete going down (sorted reverse)
             geo = QgsGeometry.fromPolylineXY(polylines[d]['polyline'])
-            origin = LrsOrigin(QgsWkbTypes.LineGeometry, polylines[d]['fid'], polylines[d]['geoPart'],
+            origin = LrsOrigin(Qgis.GeometryType.Line, polylines[d]['fid'], polylines[d]['geoPart'],
                                polylines[d]['nGeoParts'])
             self.errors.append(LrsError(LrsError.DUPLICATE_LINE, geo, routeId=self.routeId, origins=[origin]))
             del polylines[d]
@@ -308,7 +309,7 @@ class LrsCalibRoute(LrsRouteBase):
             # polyline = polylines.pop(0)
             poly = polylines.pop(0)
             polyline = poly['polyline']
-            origin = LrsOrigin(QgsWkbTypes.LineGeometry, poly['fid'], poly['geoPart'], poly['nGeoParts'])
+            origin = LrsOrigin(Qgis.GeometryType.Line, poly['fid'], poly['geoPart'], poly['nGeoParts'])
             origins = [origin]
             while True:  # connect parts
                 connected = False
@@ -347,7 +348,7 @@ class LrsCalibRoute(LrsRouteBase):
 
                     if connected:
                         # print '%s part connected' % i
-                        origin = LrsOrigin(QgsWkbTypes.LineGeometry, polylines[i]['fid'], polylines[i]['geoPart'],
+                        origin = LrsOrigin(Qgis.GeometryType.Line, polylines[i]['fid'], polylines[i]['geoPart'],
                                            polylines[i]['nGeoParts'])
                         origins.append(origin)
                         del polylines[i]
@@ -467,7 +468,7 @@ class LrsCalibRoute(LrsRouteBase):
             if not point.geo: continue
 
             if point.measure == None:
-                origin = LrsOrigin(QgsWkbTypes.PointGeometry, point.fid)
+                origin = LrsOrigin(Qgis.GeometryType.Point, point.fid)
                 self.errors.append(LrsError(LrsError.NO_MEASURE, point.geo, routeId=self.routeId, origins=[origin]))
                 continue
 
@@ -486,7 +487,7 @@ class LrsCalibRoute(LrsRouteBase):
                 pnt = p['point']
                 ph = pointHash(pnt)
 
-                origin = LrsOrigin(QgsWkbTypes.PointGeometry, point.fid, p['geoPart'], p['nGeoParts'])
+                origin = LrsOrigin(Qgis.GeometryType.Point, point.fid, p['geoPart'], p['nGeoParts'])
 
                 if not ph in nodes:
                     nodes[ph] = {
@@ -552,7 +553,7 @@ class LrsCalibRoute(LrsRouteBase):
 
                 nearPart.milestones.append(milestone)
             else:
-                origin = LrsOrigin(QgsWkbTypes.PointGeometry, milestone.fid, milestone.geoPart, milestone.nGeoParts)
+                origin = LrsOrigin(Qgis.GeometryType.Point, milestone.fid, milestone.geoPart, milestone.nGeoParts)
                 self.errors.append(
                     LrsError(LrsError.OUTSIDE_THRESHOLD, pointGeo, routeId=self.routeId, measure=milestone.measure,
                              origins=[origin]))

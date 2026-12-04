@@ -1,3 +1,4 @@
+from qgis.core import Qgis
 # -*- coding: utf-8 -*-
 """
 /***************************************************************************
@@ -19,8 +20,8 @@
  *                                                                         *
  ***************************************************************************/
 """
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QColor
+from qgis.PyQt.QtCore import Qt
+from qgis.PyQt.QtGui import QColor
 from qgis.core import QgsVectorLayer, QgsProviderRegistry, QgsWkbTypes, QgsSymbol, QgsRendererRange, QgsGraduatedSymbolRenderer
 
 from .lrsqualityfields import LRS_QUALITY_FIELDS
@@ -37,13 +38,13 @@ class LrsQualityLayer(QgsVectorLayer):
 
         # min, max, color, label
         styles = [
-            [0, 10, QColor(Qt.green), '0 - 10 % error'],
-            [10, 30, QColor(Qt.blue), '10 - 30 % error'],
-            [30, 1000000, QColor(Qt.red), '> 30 % error']
+            [0, 10, QColor(Qt.GlobalColor.green), '0 - 10 % error'],
+            [10, 30, QColor(Qt.GlobalColor.blue), '10 - 30 % error'],
+            [30, 1000000, QColor(Qt.GlobalColor.red), '> 30 % error']
         ]
         ranges = []
         for style in styles:
-            symbol = QgsSymbol.defaultSymbol(QgsWkbTypes.LineGeometry)
+            symbol = QgsSymbol.defaultSymbol(Qgis.GeometryType.Line)
             symbol.setColor(style[2])
             range = QgsRendererRange(style[0], style[1], symbol, style[3])
             ranges.append(range)
