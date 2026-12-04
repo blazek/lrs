@@ -1,3 +1,4 @@
+from qgis.core import Qgis
 # -*- coding: utf-8 -*-
 """
 /***************************************************************************
@@ -32,9 +33,9 @@ class LrsErrorLayerManager(LrsLayerManager):
 
     # test if error geometry type matches this layer
     def errorTypeMatch(self, error):
-        if self.layer.geometryType() == QgsWkbTypes.PointGeometry and error.geo.type() != QgsWkbTypes.PointGeometry:
+        if self.layer.geometryType() == Qgis.GeometryType.Point and error.geo.type() != Qgis.GeometryType.Point:
             return False
-        if self.layer.geometryType() == QgsWkbTypes.LineGeometry and error.geo.type() != QgsWkbTypes.LineGeometry:
+        if self.layer.geometryType() == Qgis.GeometryType.Line and error.geo.type() != Qgis.GeometryType.Line:
             return False
         return True
 

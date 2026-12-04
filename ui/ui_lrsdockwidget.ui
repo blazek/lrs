@@ -1,0 +1,1232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LrsDockWidget</class>
+ <widget class="QDockWidget" name="LrsDockWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>739</width>
+    <height>754</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>&amp;LRS</string>
+  </property>
+  <widget class="QWidget" name="dockWidgetContents">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+     <horstretch>0</horstretch>
+     <verstretch>0</verstretch>
+    </sizepolicy>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="locateTab">
+       <attribute name="title">
+        <string>Locate</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_8">
+        <item>
+         <layout class="QGridLayout" name="gridLayout_3">
+          <item row="1" column="0">
+           <widget class="QLabel" name="locateLrsRouteFieldLabel">
+            <property name="text">
+             <string>Route field</string>
+            </property>
+           </widget>
+          </item>
+          <item row="7" column="1">
+           <widget class="QComboBox" name="locateRouteCombo">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QComboBox" name="locateLrsLayerCombo"/>
+          </item>
+          <item row="10" column="1">
+           <widget class="QLabel" name="locateCoordinates">
+            <property name="text">
+             <string>&lt;coordinates&gt;</string>
+            </property>
+            <property name="textInteractionFlags">
+             <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="0" colspan="2">
+           <widget class="Line" name="line_6">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="12" column="1">
+           <widget class="QCheckBox" name="locateHighlightCheckBox">
+            <property name="text">
+             <string/>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="10" column="0">
+           <widget class="QLabel" name="locateCoordinatesLabel">
+            <property name="text">
+             <string>Coordinates</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="0">
+           <widget class="QLabel" name="locateMeasureLabel">
+            <property name="text">
+             <string>Measure</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="1">
+           <widget class="QDoubleSpinBox" name="locateMeasureSpin">
+            <property name="decimals">
+             <number>6</number>
+            </property>
+            <property name="maximum">
+             <double>1000000.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>1.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="13" column="1">
+           <widget class="QDoubleSpinBox" name="locateBufferSpin">
+            <property name="toolTip">
+             <string>Buffer around event in map units used for zoom.</string>
+            </property>
+            <property name="decimals">
+             <number>6</number>
+            </property>
+            <property name="maximum">
+             <double>1000000.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>50.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>200.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="8" column="1">
+           <widget class="QLabel" name="locateRanges">
+            <property name="text">
+             <string>&lt;measures&gt;</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="textInteractionFlags">
+             <set>Qt::LinksAccessibleByMouse|Qt::TextSelectableByMouse</set>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="0">
+           <widget class="QLabel" name="locateLrsLayerLabel">
+            <property name="text">
+             <string>Layer with measures</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="locateLrsRouteFieldCombo"/>
+          </item>
+          <item row="5" column="0" colspan="2">
+           <widget class="Line" name="line_7">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="7" column="0">
+           <widget class="QLabel" name="locateRouteLabel">
+            <property name="text">
+             <string>Route</string>
+            </property>
+           </widget>
+          </item>
+          <item row="8" column="0">
+           <widget class="QLabel" name="locateRangesLabel">
+            <property name="text">
+             <string>Available measures</string>
+            </property>
+           </widget>
+          </item>
+          <item row="13" column="0">
+           <widget class="QLabel" name="locateBufferLabel">
+            <property name="toolTip">
+             <string>Buffer around event in map units used for zoom.</string>
+            </property>
+            <property name="text">
+             <string>Zoom buffer</string>
+            </property>
+           </widget>
+          </item>
+          <item row="12" column="0">
+           <widget class="QLabel" name="locateHighlightLabel">
+            <property name="text">
+             <string>Highlight</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_5">
+          <item>
+           <widget class="QPushButton" name="locateHelpButton">
+            <property name="text">
+             <string>Help</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="locateCenterButton">
+            <property name="text">
+             <string>Center</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="locateZoomButton">
+            <property name="text">
+             <string>Zoom</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QProgressBar" name="locateProgressBar">
+          <property name="value">
+           <number>24</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer_5">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>193</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="eventsTab">
+       <attribute name="title">
+        <string>Events</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_4">
+        <item>
+         <layout class="QGridLayout" name="eventsGridLayout">
+          <item row="10" column="0">
+           <widget class="QLabel" name="eventsMeasureEndFieldLabel">
+            <property name="toolTip">
+             <string>End of linear event. Leave blank for punctual events.</string>
+            </property>
+            <property name="text">
+             <string>End measure field</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QComboBox" name="eventsLrsRouteFieldCombo"/>
+          </item>
+          <item row="15" column="1">
+           <widget class="QLineEdit" name="eventsErrorFieldLineEdit"/>
+          </item>
+          <item row="14" column="1">
+           <widget class="QLineEdit" name="eventsOutputNameLineEdit">
+            <property name="text">
+             <string/>
+            </property>
+           </widget>
+          </item>
+          <item row="13" column="0" colspan="2">
+           <widget class="Line" name="line_3">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="10" column="1">
+           <widget class="QComboBox" name="eventsMeasureEndFieldCombo">
+            <property name="toolTip">
+             <string>End of linear event. Leave blank for punctual events.</string>
+            </property>
+           </widget>
+          </item>
+          <item row="12" column="1">
+           <widget class="QComboBox" name="eventsFeaturesSelectCombo"/>
+          </item>
+          <item row="7" column="0">
+           <widget class="QLabel" name="eventsRouteFieldLabel">
+            <property name="text">
+             <string>Events route field</string>
+            </property>
+           </widget>
+          </item>
+          <item row="6" column="1">
+           <widget class="QComboBox" name="eventsLayerCombo"/>
+          </item>
+          <item row="12" column="0">
+           <widget class="QLabel" name="eventsFeaturesSelectLabel">
+            <property name="text">
+             <string>Features</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="eventsLrsRouteFieldLabel">
+            <property name="text">
+             <string>Route field</string>
+            </property>
+           </widget>
+          </item>
+          <item row="8" column="0">
+           <widget class="QLabel" name="eventsMeasureStartFieldLabel">
+            <property name="toolTip">
+             <string>Measure of punctual or start of linear event.</string>
+            </property>
+            <property name="text">
+             <string>Start measure field</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0" colspan="2">
+           <widget class="Line" name="line_8">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="eventsLrsLayerLabel">
+            <property name="text">
+             <string>Layer with measures</string>
+            </property>
+           </widget>
+          </item>
+          <item row="8" column="1">
+           <widget class="QComboBox" name="eventsMeasureStartFieldCombo">
+            <property name="toolTip">
+             <string>Measure of punctual or start of linear event.</string>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="0">
+           <widget class="QLabel" name="eventsOffsetEndFieldLabel">
+            <property name="text">
+             <string>End offset field</string>
+            </property>
+           </widget>
+          </item>
+          <item row="11" column="1">
+           <widget class="QComboBox" name="eventsOffsetEndFieldCombo"/>
+          </item>
+          <item row="15" column="0">
+           <widget class="QLabel" name="eventsErrorFieldLabel">
+            <property name="text">
+             <string>Output error field</string>
+            </property>
+           </widget>
+          </item>
+          <item row="7" column="1">
+           <widget class="QComboBox" name="eventsRouteFieldCombo"/>
+          </item>
+          <item row="14" column="0">
+           <widget class="QLabel" name="eventsOutputNameLabel">
+            <property name="text">
+             <string>Output layer name</string>
+            </property>
+           </widget>
+          </item>
+          <item row="6" column="0">
+           <widget class="QLabel" name="eventsLayerLabel">
+            <property name="text">
+             <string>Events layer</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="eventsLrsLayerCombo"/>
+          </item>
+          <item row="9" column="0">
+           <widget class="QLabel" name="eventsOffsetStartFieldLabel">
+            <property name="text">
+             <string>Start offset field</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="1">
+           <widget class="QComboBox" name="eventsOffsetStartFieldCombo"/>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QDialogButtonBox" name="eventsButtonBox">
+          <property name="standardButtons">
+           <set>QDialogButtonBox::Help|QDialogButtonBox::Ok|QDialogButtonBox::Reset</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QProgressBar" name="eventsProgressBar">
+          <property name="value">
+           <number>24</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer_2">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+       <zorder>eventsButtonBox</zorder>
+       <zorder>verticalSpacer_2</zorder>
+       <zorder>eventsProgressBar</zorder>
+      </widget>
+      <widget class="QWidget" name="measureTab">
+       <attribute name="title">
+        <string>Measures</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_5">
+        <item>
+         <layout class="QGridLayout" name="gridLayout">
+          <item row="7" column="0">
+           <widget class="QLabel" name="measureLayerLabel">
+            <property name="text">
+             <string>Layer</string>
+            </property>
+           </widget>
+          </item>
+          <item row="13" column="0">
+           <widget class="QLabel" name="measureOutputNameLabel">
+            <property name="text">
+             <string>Output layer name</string>
+            </property>
+           </widget>
+          </item>
+          <item row="12" column="0" colspan="2">
+           <widget class="Line" name="line_4">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="14" column="0">
+           <widget class="QLabel" name="measureOutputRouteFieldLabel">
+            <property name="text">
+             <string>Output route field</string>
+            </property>
+           </widget>
+          </item>
+          <item row="15" column="0">
+           <widget class="QLabel" name="measureMeasureFieldLabel">
+            <property name="text">
+             <string>Output measure field</string>
+            </property>
+           </widget>
+          </item>
+          <item row="10" column="0">
+           <widget class="QLabel" name="measureThresholdLabel">
+            <property name="toolTip">
+             <string>Maximum distance of point from line.</string>
+            </property>
+            <property name="text">
+             <string>Max point distance</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="measureLrsLayerLabel">
+            <property name="text">
+             <string>Layer with measures</string>
+            </property>
+           </widget>
+          </item>
+          <item row="9" column="0" colspan="2">
+           <widget class="Line" name="line_5">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="measureLrsRouteFieldLabel">
+            <property name="text">
+             <string>Route field</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0" colspan="2">
+           <widget class="Line" name="line_9">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="15" column="1">
+           <widget class="QLineEdit" name="measureMeasureFieldLineEdit">
+            <property name="text">
+             <string/>
+            </property>
+           </widget>
+          </item>
+          <item row="14" column="1">
+           <widget class="QLineEdit" name="measureOutputRouteFieldLineEdit">
+            <property name="text">
+             <string/>
+            </property>
+           </widget>
+          </item>
+          <item row="13" column="1">
+           <widget class="QLineEdit" name="measureOutputNameLineEdit">
+            <property name="text">
+             <string/>
+            </property>
+           </widget>
+          </item>
+          <item row="10" column="1">
+           <widget class="QDoubleSpinBox" name="measureThresholdSpin">
+            <property name="toolTip">
+             <string>Maximum distance of point from line.</string>
+            </property>
+            <property name="decimals">
+             <number>6</number>
+            </property>
+            <property name="maximum">
+             <double>1000000.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>0.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+          <item row="7" column="1">
+           <widget class="QComboBox" name="measureLayerCombo"/>
+          </item>
+          <item row="2" column="1">
+           <widget class="QComboBox" name="measureLrsRouteFieldCombo"/>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="measureLrsLayerCombo"/>
+          </item>
+          <item row="8" column="0">
+           <widget class="QLabel" name="measureRouteFieldLabel">
+            <property name="text">
+             <string>Route field (optional)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="8" column="1">
+           <widget class="QComboBox" name="measureRouteFieldCombo"/>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QDialogButtonBox" name="measureButtonBox">
+          <property name="standardButtons">
+           <set>QDialogButtonBox::Help|QDialogButtonBox::Ok|QDialogButtonBox::Reset</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QProgressBar" name="measureProgressBar">
+          <property name="value">
+           <number>24</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer_3">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="genTab">
+       <attribute name="title">
+        <string>Calibration</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <widget class="QTabWidget" name="calibTabWidget">
+          <property name="currentIndex">
+           <number>0</number>
+          </property>
+          <widget class="QWidget" name="calibTab">
+           <attribute name="title">
+            <string>Input</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_10">
+            <item>
+             <widget class="QWidget" name="calibWidget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_7">
+               <property name="spacing">
+                <number>5</number>
+               </property>
+               <property name="leftMargin">
+                <number>8</number>
+               </property>
+               <property name="topMargin">
+                <number>8</number>
+               </property>
+               <property name="rightMargin">
+                <number>8</number>
+               </property>
+               <property name="bottomMargin">
+                <number>8</number>
+               </property>
+               <item>
+                <layout class="QGridLayout" name="genGridLayout">
+                 <item row="9" column="0" colspan="2">
+                  <widget class="Line" name="line_2">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="15" column="1">
+                  <widget class="QDoubleSpinBox" name="genThresholdSpin">
+                   <property name="toolTip">
+                    <string>Maximum distance of point from line.</string>
+                   </property>
+                   <property name="decimals">
+                    <number>6</number>
+                   </property>
+                   <property name="maximum">
+                    <double>1000000.000000000000000</double>
+                   </property>
+                   <property name="value">
+                    <double>0.000000000000000</double>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="14" column="0">
+                  <widget class="QLabel" name="genSnapLabel">
+                   <property name="toolTip">
+                    <string>Maximum gap between lies to be snapped.</string>
+                   </property>
+                   <property name="text">
+                    <string>Max lines snap</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="genLineRouteFieldLabel">
+                   <property name="text">
+                    <string>Lines route field</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="6" column="1">
+                  <widget class="QComboBox" name="genMeasureUnitCombo"/>
+                 </item>
+                 <item row="17" column="0">
+                  <widget class="QLabel" name="genExtrapolateLabel">
+                   <property name="toolTip">
+                    <string>Extrapolate before and after calibration points.</string>
+                   </property>
+                   <property name="text">
+                    <string>Extrapolate</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="4" column="1">
+                  <widget class="QComboBox" name="genPointRouteFieldCombo"/>
+                 </item>
+                 <item row="3" column="1">
+                  <widget class="QComboBox" name="genPointLayerCombo"/>
+                 </item>
+                 <item row="15" column="0">
+                  <widget class="QLabel" name="genThresholdLabel">
+                   <property name="toolTip">
+                    <string>Maximum distance of point from line.</string>
+                   </property>
+                   <property name="text">
+                    <string>Max point distance</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="4" column="0">
+                  <widget class="QLabel" name="genPointRouteFieldLabel">
+                   <property name="text">
+                    <string>Points route field</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="13" column="0">
+                  <widget class="QComboBox" name="genSelectionModeCombo">
+                   <property name="toolTip">
+                    <string>Routes selection mode.</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="14" column="1">
+                  <widget class="QDoubleSpinBox" name="genSnapSpin">
+                   <property name="toolTip">
+                    <string>Maximum gap between lies to be snapped.</string>
+                   </property>
+                   <property name="decimals">
+                    <number>6</number>
+                   </property>
+                   <property name="maximum">
+                    <double>1000000.000000000000000</double>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="5" column="1">
+                  <widget class="QComboBox" name="genPointMeasureFieldCombo"/>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QComboBox" name="genLineLayerCombo">
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="genLineLayerLabel">
+                   <property name="text">
+                    <string>Lines layer</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QComboBox" name="genLineRouteFieldCombo"/>
+                 </item>
+                 <item row="5" column="0">
+                  <widget class="QLabel" name="genPointMeasureFieldLabel">
+                   <property name="text">
+                    <string>Measure field</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="16" column="0">
+                  <widget class="QLabel" name="genParallelModeLabel">
+                   <property name="text">
+                    <string>Parallels</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="13" column="1">
+                  <layout class="QHBoxLayout" name="horizontalLayout">
+                   <item>
+                    <widget class="QLineEdit" name="genSelectionLineEdit">
+                     <property name="toolTip">
+                      <string>Comma separated list of routes to include/exclude.</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="genSelectionButton">
+                     <property name="text">
+                      <string>Select</string>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item row="2" column="0" colspan="2">
+                  <widget class="Line" name="line">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="16" column="1">
+                  <widget class="QComboBox" name="genParallelModeCombo"/>
+                 </item>
+                 <item row="3" column="0">
+                  <widget class="QLabel" name="genPointLayerLabel">
+                   <property name="text">
+                    <string>Points layer</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="17" column="1">
+                  <widget class="QCheckBox" name="genExtrapolateCheckBox">
+                   <property name="toolTip">
+                    <string>Extrapolate before and after calibration points.</string>
+                   </property>
+                   <property name="text">
+                    <string/>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="6" column="0">
+                  <widget class="QLabel" name="genMeasureUnitLabel">
+                   <property name="toolTip">
+                    <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Map units per measure unit.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                   </property>
+                   <property name="text">
+                    <string>Measure unit</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QDialogButtonBox" name="genButtonBox">
+                 <property name="standardButtons">
+                  <set>QDialogButtonBox::Help|QDialogButtonBox::Ok|QDialogButtonBox::Reset</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_6">
+                 <item>
+                  <widget class="QLabel" name="genOutputNameLabel">
+                   <property name="text">
+                    <string>Output layer name</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLineEdit" name="genOutputNameLineEdit">
+                   <property name="text">
+                    <string/>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="genCreateOutputButton">
+                   <property name="text">
+                    <string>Create</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QFrame" name="genProgressFrame">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                 <property name="frameShape">
+                  <enum>QFrame::NoFrame</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Plain</enum>
+                 </property>
+                 <property name="lineWidth">
+                  <number>0</number>
+                 </property>
+                 <layout class="QHBoxLayout" name="horizontalLayout_3">
+                  <item>
+                   <widget class="QLabel" name="genProgressLabel">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="MinimumExpanding" vsizetype="Preferred">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="text">
+                     <string>Progress label</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QProgressBar" name="genProgressBar">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="MinimumExpanding" vsizetype="Preferred">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="value">
+                     <number>24</number>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <spacer name="verticalSpacer">
+                 <property name="orientation">
+                  <enum>Qt::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>40</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="errorTab">
+           <attribute name="title">
+            <string>Errors</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_11">
+            <item>
+             <widget class="QWidget" name="errorWidget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_9">
+               <property name="spacing">
+                <number>0</number>
+               </property>
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_4">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>8</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>8</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>8</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>8</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="errorFilterLabel">
+                   <property name="text">
+                    <string>Filter</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLineEdit" name="errorFilterLineEdit"/>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QTableView" name="errorView">
+                 <property name="selectionMode">
+                  <enum>QAbstractItemView::SingleSelection</enum>
+                 </property>
+                 <property name="selectionBehavior">
+                  <enum>QAbstractItemView::SelectRows</enum>
+                 </property>
+                 <property name="sortingEnabled">
+                  <bool>true</bool>
+                 </property>
+                 <attribute name="verticalHeaderVisible">
+                  <bool>false</bool>
+                 </attribute>
+                 <attribute name="verticalHeaderDefaultSectionSize">
+                  <number>20</number>
+                 </attribute>
+                </widget>
+               </item>
+               <item>
+                <layout class="QGridLayout" name="gridLayout_4">
+                 <property name="leftMargin">
+                  <number>8</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>8</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>8</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>8</number>
+                 </property>
+                 <property name="verticalSpacing">
+                  <number>8</number>
+                 </property>
+                 <item row="0" column="2">
+                  <widget class="QLabel" name="errorTotalLength">
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>0.0</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="errorIncludedLengthLabel">
+                   <property name="text">
+                    <string>Length of included lines</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="errorSuccessLengthLabel">
+                   <property name="text">
+                    <string>Length of successfully created LRS</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="2">
+                  <widget class="QLabel" name="errorSuccessLength">
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>0.0</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="errorTotalLengthLabel">
+                   <property name="text">
+                    <string>Total length of all lines</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="2">
+                  <widget class="QLabel" name="errorIncludedLength">
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="text">
+                    <string>0.0</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLabel" name="label">
+                   <property name="text">
+                    <string> : </string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QLabel" name="label_2">
+                   <property name="text">
+                    <string> : </string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QLabel" name="label_3">
+                   <property name="text">
+                    <string> : </string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_2">
+                 <item>
+                  <widget class="QDialogButtonBox" name="errorButtonBox">
+                   <property name="focusPolicy">
+                    <enum>Qt::StrongFocus</enum>
+                   </property>
+                   <property name="standardButtons">
+                    <set>QDialogButtonBox::Help</set>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="horizontalSpacer">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>40</width>
+                     <height>20</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QToolButton" name="errorZoomButton">
+                   <property name="text">
+                    <string>Zoom</string>
+                   </property>
+                   <property name="toolButtonStyle">
+                    <enum>Qt::ToolButtonTextBesideIcon</enum>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="addErrorLayersButton">
+                   <property name="toolTip">
+                    <string>Add layers of errors to map view</string>
+                   </property>
+                   <property name="text">
+                    <string>Create error layers</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="addQualityLayerButton">
+                   <property name="toolTip">
+                    <string>Add quality layer to map view</string>
+                   </property>
+                   <property name="text">
+                    <string>Create quality layer</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="helpTab">
+       <attribute name="title">
+        <string>Help</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_3">
+        <item>
+         <layout class="QVBoxLayout" name="helpLayout">
+          <item>
+           <widget class="QTextBrowser" name="helpTextBrowser">
+            <property name="frameShape">
+             <enum>QFrame::NoFrame</enum>
+            </property>
+            <property name="frameShadow">
+             <enum>QFrame::Plain</enum>
+            </property>
+            <property name="lineWidth">
+             <number>0</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <tabstops>
+  <tabstop>tabWidget</tabstop>
+  <tabstop>locateLrsLayerCombo</tabstop>
+  <tabstop>locateLrsRouteFieldCombo</tabstop>
+  <tabstop>locateRouteCombo</tabstop>
+  <tabstop>locateMeasureSpin</tabstop>
+  <tabstop>locateHighlightCheckBox</tabstop>
+  <tabstop>locateBufferSpin</tabstop>
+  <tabstop>locateHelpButton</tabstop>
+  <tabstop>locateCenterButton</tabstop>
+  <tabstop>locateZoomButton</tabstop>
+  <tabstop>eventsLrsLayerCombo</tabstop>
+  <tabstop>eventsLrsRouteFieldCombo</tabstop>
+  <tabstop>eventsLayerCombo</tabstop>
+  <tabstop>eventsRouteFieldCombo</tabstop>
+  <tabstop>eventsMeasureStartFieldCombo</tabstop>
+  <tabstop>eventsMeasureEndFieldCombo</tabstop>
+  <tabstop>eventsFeaturesSelectCombo</tabstop>
+  <tabstop>eventsOutputNameLineEdit</tabstop>
+  <tabstop>eventsErrorFieldLineEdit</tabstop>
+  <tabstop>measureLrsLayerCombo</tabstop>
+  <tabstop>measureLrsRouteFieldCombo</tabstop>
+  <tabstop>measureLayerCombo</tabstop>
+  <tabstop>measureRouteFieldCombo</tabstop>
+  <tabstop>measureThresholdSpin</tabstop>
+  <tabstop>measureOutputNameLineEdit</tabstop>
+  <tabstop>measureOutputRouteFieldLineEdit</tabstop>
+  <tabstop>measureMeasureFieldLineEdit</tabstop>
+  <tabstop>calibTabWidget</tabstop>
+  <tabstop>genLineLayerCombo</tabstop>
+  <tabstop>genLineRouteFieldCombo</tabstop>
+  <tabstop>genPointLayerCombo</tabstop>
+  <tabstop>genPointRouteFieldCombo</tabstop>
+  <tabstop>genPointMeasureFieldCombo</tabstop>
+  <tabstop>genMeasureUnitCombo</tabstop>
+  <tabstop>genSelectionModeCombo</tabstop>
+  <tabstop>genSelectionLineEdit</tabstop>
+  <tabstop>genSelectionButton</tabstop>
+  <tabstop>genSnapSpin</tabstop>
+  <tabstop>genThresholdSpin</tabstop>
+  <tabstop>genParallelModeCombo</tabstop>
+  <tabstop>genExtrapolateCheckBox</tabstop>
+  <tabstop>genButtonBox</tabstop>
+  <tabstop>genOutputNameLineEdit</tabstop>
+  <tabstop>genCreateOutputButton</tabstop>
+  <tabstop>errorFilterLineEdit</tabstop>
+  <tabstop>errorView</tabstop>
+  <tabstop>errorButtonBox</tabstop>
+  <tabstop>errorZoomButton</tabstop>
+  <tabstop>addErrorLayersButton</tabstop>
+  <tabstop>addQualityLayerButton</tabstop>
+  <tabstop>helpTextBrowser</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

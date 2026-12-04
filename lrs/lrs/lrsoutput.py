@@ -1,3 +1,4 @@
+from qgis.PyQt.QtCore import QMetaType
 # -*- coding: utf-8 -*-
 """
 /***************************************************************************
@@ -41,16 +42,16 @@ class LrsOutput(QObject):
         routeField = self.lrs.routeField
         routeFieldName = routeField.name()
         routeFieldType = "string"
-        if routeField.type() == QVariant.Int or routeField.type() == QVariant.UInt \
-                or routeField.type() == QVariant.LongLong or routeField.type() == QVariant.ULongLong:
+        if routeField.type() == QMetaType.Type.Int or routeField.type() == QVariant.UInt \
+                or routeField.type() == QMetaType.Type.LongLong or routeField.type() == QVariant.ULongLong:
             routeFieldType = "int"
-        elif routeField.type() == QVariant.Double:
+        elif routeField.type() == QMetaType.Type.Double:
             routeFieldType = "double"
 
         provider.addAttributes([
             QgsField(routeFieldName, routeField.type(), routeFieldType),
-            QgsField("m_from", QVariant.Double, 'double'),
-            QgsField("m_to", QVariant.Double, 'double'),
+            QgsField("m_from", QMetaType.Type.Double, 'double'),
+            QgsField("m_to", QMetaType.Type.Double, 'double'),
         ])
         uri = provider.dataSourceUri()
         #debug('uri: %s' % uri)
@@ -70,7 +71,7 @@ class LrsOutput(QObject):
             if not geo:
                 continue
 
-            if routeField.type() == QVariant.Int or routeField.type() == QVariant.Double:
+            if routeField.type() == QMetaType.Type.Int or routeField.type() == QMetaType.Type.Double:
                 routeVal = part.routeId
             else:
                 routeVal = "%s" % part.routeId

@@ -63,7 +63,7 @@ class LrsPlugin:
         # Create the docked panel 
         # print "self.iface.mainWindow = %s" % self.iface.mainWindow()
         self.dockWidget = LrsDockWidget(self.iface.mainWindow(), self.iface)
-        self.iface.addDockWidget(Qt.RightDockWidgetArea, self.dockWidget)
+        self.iface.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.dockWidget)
         self.dockWidget.restoreWidgetGeometry()  # does not work here on plugin reload by reloader
 
     def unload(self):

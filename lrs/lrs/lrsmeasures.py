@@ -1,3 +1,4 @@
+from qgis.PyQt.QtCore import QMetaType
 # -*- coding: utf-8 -*-
 """
 /***************************************************************************
@@ -47,7 +48,7 @@ class LrsMeasures(QObject):
         provider.addAttributes(fieldsList)
         provider.addAttributes([
             QgsField(outputRouteFieldName, lrsRouteField.type(), lrsRouteField.typeName()),
-            QgsField(measureFieldName, QVariant.Double, "double"),
+            QgsField(measureFieldName, QMetaType.Type.Double, "double"),
         ])
 
         uri = provider.dataSourceUri()
@@ -61,8 +62,8 @@ class LrsMeasures(QObject):
         #     if not outputLayer.addAttribute(field):
         #         QMess        # create new layerageBox.information(self, 'Information', 'Cannot add attribute %s' % field.name())
         #
-        # outputLayer.addAttribute(QgsField(outputRouteFieldName, QVariant.String, "string"))
-        # outputLayer.addAttribute(QgsField(measureFieldName, QVariant.Double, "double"))
+        # outputLayer.addAttribute(QgsField(outputRouteFieldName, QMetaType.Type.QString, "string"))
+        # outputLayer.addAttribute(QgsField(measureFieldName, QMetaType.Type.Double, "double"))
         # outputLayer.commitChanges()
 
         outputFeatures = []

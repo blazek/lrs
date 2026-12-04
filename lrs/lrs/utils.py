@@ -1,3 +1,4 @@
+from qgis.PyQt.QtCore import QMetaType
 # -*- coding: utf-8 -*-
 """
 /***************************************************************************
@@ -22,8 +23,8 @@
 import math
 import sys
 
-from PyQt5.QtCore import QVariant
-from PyQt5.QtWidgets import QMessageBox
+from qgis.PyQt.QtCore import QVariant
+from qgis.PyQt.QtWidgets import QMessageBox
 
 from qgis.PyQt.QtCore import *
 from qgis.core import *
@@ -38,7 +39,7 @@ PROJECT_PLUGIN_NAME = "lrs"
 ALL_FEATURES = "all"
 SELECTED_FEATURES = "selected"
 
-QVARIANT_NUMBER_TYPE_LIST = [QVariant.Int, QVariant.UInt, QVariant.LongLong, QVariant.ULongLong, QVariant.Double]
+QVARIANT_NUMBER_TYPE_LIST = [QMetaType.Type.Int, QVariant.UInt, QMetaType.Type.LongLong, QVariant.ULongLong, QMetaType.Type.Double]
 
 class LrsUnits():
     METER = 0
@@ -314,17 +315,17 @@ def getProjectCrs():
 def fixFields(fieldsList):
     for field in fieldsList:
         #debug("fixFields %s %s %s" % (field.name(), field.typeName(), QVariant.typeToName(field.type())))
-        if field.type() == QVariant.String:
+        if field.type() == QMetaType.Type.QString:
             field.setTypeName('string')
         elif field.type() == QVariant.UInt:
             field.setTypeName('int')
-        elif field.type() == QVariant.Int:
+        elif field.type() == QMetaType.Type.Int:
             field.setTypeName('int')
-        elif field.type() == QVariant.LongLong:
+        elif field.type() == QMetaType.Type.LongLong:
             field.setTypeName('int8')
         elif field.type() == QVariant.ULongLong:
             field.setTypeName('int8')
-        elif field.type() == QVariant.Double:
+        elif field.type() == QMetaType.Type.Double:
             field.setTypeName('double')
 
         if field.length() < 0:

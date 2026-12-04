@@ -19,7 +19,7 @@
  *                                                                         *
  ***************************************************************************/
 """
-from PyQt5.QtCore import QAbstractTableModel, Qt, QModelIndex
+from qgis.PyQt.QtCore import QAbstractTableModel, Qt, QModelIndex
 
 
 class LrsErrorModel(QAbstractTableModel):
@@ -39,9 +39,9 @@ class LrsErrorModel(QAbstractTableModel):
         super(LrsErrorModel, self).__init__()
         self.errors = []
 
-    def headerData(self, section, orientation, role=Qt.DisplayRole):
-        if not Qt or role != Qt.DisplayRole: return None
-        if orientation == Qt.Horizontal:
+    def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
+        if not Qt or role != Qt.ItemDataRole.DisplayRole: return None
+        if orientation == Qt.Orientation.Horizontal:
             if section in self.headerLabels:
                 return self.headerLabels[section]
             else:
@@ -56,7 +56,7 @@ class LrsErrorModel(QAbstractTableModel):
         return 3
 
     def data(self, index, role):
-        if role != Qt.DisplayRole: return None
+        if role != Qt.ItemDataRole.DisplayRole: return None
 
         error = self.getError(index)
         if not error: return

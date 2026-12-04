@@ -94,18 +94,18 @@ class LrsComboManagerBase(QObject):
         if options:
             for opt in options:
                 item = QStandardItem(opt[1])
-                item.setData(opt[0], Qt.UserRole)
+                item.setData(opt[0], Qt.ItemDataRole.UserRole)
                 self.model.appendRow(item)
 
     def value(self):
         idx = self.comboList[0].currentIndex()
         if idx != -1:
-            return self.comboList[0].itemData(idx, Qt.UserRole)
+            return self.comboList[0].itemData(idx, Qt.ItemDataRole.UserRole)
         return None
 
     def writeToProject(self):
         idx = self.comboList[0].currentIndex()
-        val = self.comboList[0].itemData(idx, Qt.UserRole)
+        val = self.comboList[0].itemData(idx, Qt.ItemDataRole.UserRole)
         #self.debug("writeToProject val = %s" % val)
         QgsProject.instance().writeEntry(PROJECT_PLUGIN_NAME, self.settingsName, val)
 
@@ -117,28 +117,28 @@ class LrsComboManagerBase(QObject):
         #self.debug("readFromProject val = %s" % val)
 
         for combo in self.comboList:
-            idx = combo.findData(val, Qt.UserRole)
+            idx = combo.findData(val, Qt.ItemDataRole.UserRole)
             # debug( "readFromProject settingsName = %s val = %s idx = %s" % ( self.settingsName, val, idx) )
             if idx == -1:
-                idx = combo.findData(self.defaultValue, Qt.UserRole)
+                idx = combo.findData(self.defaultValue, Qt.ItemDataRole.UserRole)
             combo.setCurrentIndex(idx)
 
     # reset to index -1
     def reset(self):
         for combo in self.comboList:
             if self.defaultValue is not None:
-                idx = combo.findData(self.defaultValue, Qt.UserRole)
+                idx = combo.findData(self.defaultValue, Qt.ItemDataRole.UserRole)
                 # debug( "defaultValue = %s idx = %s" % ( self.defaultValue, idx ) )
                 combo.setCurrentIndex(idx)
             else:
                 combo.setCurrentIndex(-1)
 
     def findItemByData(self, data):
-        # QStandardItemModel.match() is not suitable, with Qt.MatchExactly it seems to comare objects
-        # (must be reference to the same object?) and with Qt.MatchFixedString it works like with Qt.MatchContains
+        # QStandardItemModel.match() is not suitable, with Qt.MatchFlag.MatchExactly it seems to comare objects
+        # (must be reference to the same object?) and with Qt.MatchFlag.MatchFixedString it works like with Qt.MatchFlag.MatchContains
         # so we do our loop
         for i in range(self.model.rowCount() - 1, -1, -1):
-            itemData = self.model.item(i).data(Qt.UserRole)
+            itemData = self.model.item(i).data(Qt.ItemDataRole.UserRole)
             if itemData == data:
                 return self.model.item(i)
         return None

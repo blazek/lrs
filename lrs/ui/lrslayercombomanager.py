@@ -19,8 +19,8 @@
  *                                                                         *
  ***************************************************************************/
 """
-from PyQt5.QtCore import pyqtSignal, Qt, QModelIndex
-from PyQt5.QtGui import QStandardItem
+from qgis.PyQt.QtCore import pyqtSignal, Qt, QModelIndex
+from qgis.PyQt.QtGui import QStandardItem
 from qgis.core import QgsMapLayer, QgsProject, QgsWkbTypes
 
 from ..lrs.utils import debug
@@ -55,7 +55,7 @@ class LrsLayerComboManager(LrsComboManagerBase):
     def layerId(self):
         idx = self.comboList[0].currentIndex()
         if idx != -1:
-            return self.comboList[0].itemData(idx, Qt.UserRole)
+            return self.comboList[0].itemData(idx, Qt.ItemDataRole.UserRole)
         return None
 
     def getLayer(self):
@@ -87,7 +87,7 @@ class LrsLayerComboManager(LrsComboManagerBase):
 
         # delete removed layers
         for i in range(self.model.rowCount() - 1, -1, -1):
-            lid = self.model.item(i).data(Qt.UserRole)
+            lid = self.model.item(i).data(Qt.ItemDataRole.UserRole)
             if lid not in QgsProject.instance().mapLayers().keys():
                 # debug("canvasLayersChanged remove lid = %s" % lid)
                 self.model.removeRows(i, 1)
@@ -103,10 +103,10 @@ class LrsLayerComboManager(LrsComboManagerBase):
                 continue
 
             start = self.model.index(0, 0, QModelIndex())
-            indexes = self.model.match(start, Qt.UserRole, layer.id(), Qt.MatchFixedString)
+            indexes = self.model.match(start, Qt.ItemDataRole.UserRole, layer.id(), 1, Qt.MatchFlag.MatchFixedString)
             if len(indexes) == 0:  # add new
                 item = QStandardItem(layer.name())
-                item.setData(layer.id(), Qt.UserRole)
+                item.setData(layer.id(), Qt.ItemDataRole.UserRole)
                 self.model.appendRow(item)
                 layer.nameChanged.connect(self.canvasLayersChanged)
             else:  # update text

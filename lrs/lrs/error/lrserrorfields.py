@@ -1,3 +1,4 @@
+from qgis.PyQt.QtCore import QMetaType
 # -*- coding: utf-8 -*-
 """
 /***************************************************************************
@@ -19,7 +20,7 @@
  *                                                                         *
  ***************************************************************************/
 """
-from PyQt5.QtCore import QVariant
+from qgis.PyQt.QtCore import QVariant
 from qgis.core import QgsFields, QgsField
 
 
@@ -28,9 +29,9 @@ class LrsErrorFields(QgsFields):
         super(LrsErrorFields, self).__init__()
 
         fields = [
-            QgsField('error', QVariant.String, "string"),  # error type, avoid 'type' which could be keyword
-            QgsField('route', QVariant.String, "string"),
-            QgsField('measure', QVariant.String, "string"),
+            QgsField('error', QMetaType.Type.QString, "string"),  # error type, avoid 'type' which could be keyword
+            QgsField('route', QMetaType.Type.QString, "string"),
+            QgsField('measure', QMetaType.Type.QString, "string"),
         ]
 
         for field in fields:
