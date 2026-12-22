@@ -77,7 +77,7 @@ class LrsCalib(LrsBase):
         self.distanceArea = QgsDistanceArea()
         # QgsDistanceArea.setSourceCrs( QgsCoordinateReferenceSystem ) is missing in SIP in at least QGIS 2.0
         self.distanceArea.setSourceCrs(self.crs, QgsProject.instance().transformContext())
-        if self.crs.mapUnits() == QgsUnitTypes.DistanceDegrees:
+        if self.crs.mapUnits() == Qgis.DistanceUnit.Degrees:
             ellipsoid = self.crs.ellipsoidAcronym()
             if not ellipsoid: ellipsoid = "WGS84"
             self.distanceArea.setEllipsoid(ellipsoid)
@@ -140,6 +140,7 @@ class LrsCalib(LrsBase):
         self.wasEdited = False  # true if layers were edited since calibration
 
         QgsProject.instance().layersWillBeRemoved.connect(self.layersWillBeRemoved)
+        self.connected = True  # signals connected, see disconnect()
 
     def __del__(self):
         self.disconnect()
@@ -156,7 +157,11 @@ class LrsCalib(LrsBase):
         self.lineLayer.editingStarted.disconnect(self.lineLayerEditingStarted)
         self.lineLayer.editingStopped.disconnect(self.lineLayerEditingStopped)
 
+    # Disconnect all signals. May be called more times (explicitly and from __del__).
     def disconnect(self):
+        if not getattr(self, 'connected', False):
+            return
+        self.connected = False
         QgsProject.instance().layersWillBeRemoved.disconnect(self.layersWillBeRemoved)
         self.pointLayerDisconnect()
         self.lineLayerDisconnect()
@@ -396,6 +401,7 @@ class LrsCalib(LrsBase):
             self.pointEditBuffer.featureDeleted.disconnect(self.pointFeatureDeleted)
             self.pointEditBuffer.geometryChanged.disconnect(self.pointGeometryChanged)
             self.pointEditBuffer.attributeValueChanged.disconnect(self.pointAttributeValueChanged)
+            self.pointEditBuffer = None
 
     def lineLayerEditingStarted(self):
         self.lineEditBuffer = self.lineLayer.editBuffer()
@@ -420,6 +426,7 @@ class LrsCalib(LrsBase):
             self.lineEditBuffer.featureDeleted.disconnect(self.lineFeatureDeleted)
             self.lineEditBuffer.geometryChanged.disconnect(self.lineGeometryChanged)
             self.lineEditBuffer.attributeValueChanged.disconnect(self.lineAttributeValueChanged)
+            self.lineEditBuffer = None
 
     def setEdited(self):
         self.wasEdited = True

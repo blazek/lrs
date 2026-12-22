@@ -19,8 +19,8 @@
  *                                                                         *
  ***************************************************************************/
 """
-from PyQt5.QtCore import pyqtSignal, Qt
-from PyQt5.QtGui import QStandardItem
+from qgis.PyQt.QtCore import pyqtSignal, Qt
+from qgis.PyQt.QtGui import QStandardItem
 from qgis.core import QgsProject
 
 from ..lrs.utils import debug
@@ -51,7 +51,7 @@ class LrsFieldComboManager(LrsComboManagerBase):
     def getFieldName(self):
         idx = self.comboList[0].currentIndex()
         if idx != -1:
-            return self.comboList[0].itemData(idx, Qt.UserRole)
+            return self.comboList[0].itemData(idx, Qt.ItemDataRole.UserRole)
         return None
 
     def disconnectFromLayer(self):
@@ -92,7 +92,7 @@ class LrsFieldComboManager(LrsComboManagerBase):
             item = self.findItemByData(None)
             if not item:
                 item = QStandardItem("-----")
-                item.setData(None, Qt.UserRole)
+                item.setData(None, Qt.ItemDataRole.UserRole)
                 self.model.appendRow(item)
 
         fieldsNames = []
@@ -102,7 +102,7 @@ class LrsFieldComboManager(LrsComboManagerBase):
 
         # delete removed
         for i in range(self.model.rowCount() - 1, -1, -1):
-            fieldName = self.model.item(i).data(Qt.UserRole)
+            fieldName = self.model.item(i).data(Qt.ItemDataRole.UserRole)
             if self.allowNone and fieldName is None: continue
             if not fieldName in fieldsNames:
                 self.model.removeRows(i, 1)
@@ -117,7 +117,7 @@ class LrsFieldComboManager(LrsComboManagerBase):
             item = self.findItemByData(fieldName)
             if not item:  # add new
                 item = QStandardItem(fieldLabel)
-                item.setData(fieldName, Qt.UserRole)
+                item.setData(fieldName, Qt.ItemDataRole.UserRole)
                 self.model.appendRow(item)
             else:  # update text
                 item.setText(fieldLabel)

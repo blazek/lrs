@@ -1,12 +1,13 @@
 Release steps:
 
 * verify that designer was saved with first stab selected
-* make resources in lrs/: make (using correct PYTHONPATH variable for Python3 and Qt5)
 * verify that debug() output is disabled
 * run security check: bandit -r ./lrs  (plugin with security issues is refused by QGIS)
 * set new version in lrs/metadata.txt
 * add changelog in lrs/metadata.txt
-* create package in lrs/: make package VERSION=x.x.x (using correct PYTHONPATH variable for Python3 and Qt5)
+* create package in lrs/: make package VERSION=x.x.x
+  (.ui files are loaded at runtime by uic.loadUiType(), there is nothing to compile)
+* test the package (unzipped release/lrs.x.x.x.zip) in QGIS 3 (>= qgisMinimumVersion, Qt5) and QGIS 4 (Qt6)
 * set link to the latest help in index.html
 * update release/plugins.xml to new version
 * git commit
@@ -14,4 +15,6 @@ Release steps:
 * git push; git push --tags; git push origin gh-pages:gh-pages
 
 QGIS installs plugins in
-~/.local/share/QGIS/QGIS3/profiles/default/python/plugins/
+QGIS 3: ~/.local/share/QGIS/QGIS3/profiles/default/python/plugins/
+QGIS 4: ~/.local/share/QGIS/QGIS4/profiles/default/python/plugins/
+QGIS 4 Flatpak: ~/.var/app/org.qgis.qgis/data/QGIS/QGIS4/profiles/default/python/plugins/

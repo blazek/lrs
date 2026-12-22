@@ -137,7 +137,7 @@ class LrsCalibPart(LrsPartBase):
                 if scores[i] == minScore:
                     m = milestones[i]
                     geo = QgsGeometry.fromPointXY(m.pnt)
-                    origin = LrsOrigin(QgsWkbTypes.PointGeometry, m.fid, m.geoPart, m.nGeoParts)
+                    origin = LrsOrigin(Qgis.GeometryType.Point, m.fid, m.geoPart, m.nGeoParts)
                     self.errors.append(LrsError(LrsError.WRONG_MEASURE, geo, routeId=self.routeId, measure=m.measure,
                                                 origins=[origin]))
                     del milestones[i]
@@ -159,7 +159,7 @@ class LrsCalibPart(LrsPartBase):
             polylineXY = polylineXYSegmentXY(self.polyline, partFrom, partTo)
             geo = QgsGeometry.fromPolylineXY(polylineXY)
             length = self.distanceArea.measureLength(geo)
-            qgisUnit = QgsUnitTypes.DistanceMeters
+            qgisUnit = Qgis.DistanceUnit.Meters
         else:
             length = partTo - partFrom
             qgisUnit = self.crs.mapUnits()

@@ -24,7 +24,7 @@ from hashlib import md5
 
 class LrsOrigin(object):
     def __init__(self, geoType, fid, geoPart=-1, nGeoParts=-1):
-        self.geoType = geoType  # QgsWkbTypes.PointGeometry or QgsWkbTypes.LineGeometry
+        self.geoType = geoType  # Qgis.GeometryType.Point or Qgis.GeometryType.Line (in-memory only)
         self.fid = fid
         # geoPart and nGeoParts are -1 if the origin is full geometry, e.g. NO_ROUTE_ID
         self.geoPart = geoPart

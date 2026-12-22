@@ -21,9 +21,14 @@
 """
 import os.path
 
-from qgis.PyQt.QtGui import *
-from qgis.PyQt.QtWidgets import *
-from .lrs.utils import *
+from qgis.PyQt.QtCore import Qt, QCoreApplication, QTranslator
+from qgis.PyQt.QtGui import QIcon
+try:
+    from qgis.PyQt.QtGui import QAction  # Qt6 (QGIS 4)
+except ImportError:
+    from qgis.PyQt.QtWidgets import QAction  # Qt5 (QGIS 3)
+from qgis.core import QgsSettings
+
 from .ui.lrsdockwidget import LrsDockWidget
 
 
@@ -34,15 +39,16 @@ class LrsPlugin:
         # initialize plugin directory
         self.plugin_dir = os.path.dirname(__file__)
         # initialize locale
-        locale = QSettings().value("locale/userLocale")[0:2]
+        self.translator = None
+        locale = (QgsSettings().value("locale/userLocale", "") or "")[0:2]
         localePath = os.path.join(self.plugin_dir, 'i18n', 'lrsplugin_{}.qm'.format(locale))
 
         if os.path.exists(localePath):
             self.translator = QTranslator()
-            self.translator.load(localePath)
-
-            if qVersion() > '4.3.3':
+            if self.translator.load(localePath):
                 QCoreApplication.installTranslator(self.translator)
+            else:
+                self.translator = None
 
     def initGui(self):
         #debug("LrsPlugin.initGui")
@@ -63,7 +69,7 @@ class LrsPlugin:
         # Create the docked panel 
         # print "self.iface.mainWindow = %s" % self.iface.mainWindow()
         self.dockWidget = LrsDockWidget(self.iface.mainWindow(), self.iface)
-        self.iface.addDockWidget(Qt.RightDockWidgetArea, self.dockWidget)
+        self.iface.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.dockWidget)
         self.dockWidget.restoreWidgetGeometry()  # does not work here on plugin reload by reloader
 
     def unload(self):
@@ -74,6 +80,9 @@ class LrsPlugin:
         # Remove the plugin menu item and icon
         self.iface.removePluginMenu(u"&LRS", self.action)
         self.iface.removeToolBarIcon(self.action)
+        if self.translator:
+            QCoreApplication.removeTranslator(self.translator)
+            self.translator = None
 
     # run method that performs all the real work
     def run(self):

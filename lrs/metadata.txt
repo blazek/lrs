@@ -10,11 +10,12 @@
 
 [general]
 name=LRS
-qgisMinimumVersion=2.99
-qgisMaximumVersion=3.99
+qgisMinimumVersion=3.38
+qgisMaximumVersion=4.99
+supportsQt6=True
 description=Linear reference system builder and editor 
 about=The plugin supports calibration, creation of punctual and linear events and calculation of measures for points
-version=1.2.7
+version=1.3.0
 author=Radim Blazek, Simon South, Christophe Damour
 email=radim.blazek@gmail.com
 
@@ -24,6 +25,10 @@ email=radim.blazek@gmail.com
 
 # Changelog entries:
 changelog=
+  1.3.0
+    - Support for QGIS 4 (Qt6), the same code runs on QGIS 3 (Qt5)
+    - QGIS 3.38 is required
+    - Double click on an error in the error list zooms to the error
   1.2.7
     - Fixed security issues
   1.2.6
@@ -79,8 +84,8 @@ changelog=
 tags=vector,network,lrs,linear reference system,linear referencing,dynamic segmentation
 
 homepage=http://blazek.github.io/lrs/
-tracker=https://github.io/blazek/lrs/issues/
-repository=https://github.io/blazek/lrs/
+tracker=https://github.com/blazek/lrs/issues
+repository=https://github.com/blazek/lrs
 icon=icon.svg
 # experimental flag
 experimental=False

@@ -19,12 +19,14 @@
  *                                                                         *
  ***************************************************************************/
 """
+import os
 
+from qgis.PyQt import uic
 from qgis.PyQt.QtCore import *
 from qgis.PyQt.QtWidgets import *
 from qgis.core import NULL
 
-from .ui_selectiondialog import Ui_LrsSelectionDialog
+Ui_LrsSelectionDialog, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), 'ui_selectiondialog.ui'))
 
 
 class LrsSelectionDialog(QDialog, Ui_LrsSelectionDialog):
@@ -40,12 +42,12 @@ class LrsSelectionDialog(QDialog, Ui_LrsSelectionDialog):
 
         # self.proxy = QSortFilterProxyModel()
         # self.proxy.setFilterKeyColumn(0)
-        # self.proxy.setFilterCaseSensitivity( Qt.CaseInsensitive )
+        # self.proxy.setFilterCaseSensitivity( Qt.CaseSensitivity.CaseInsensitive )
         # self.proxy.setSourceModel( self.model )
 
         self.tableWidget.insertColumn(0)
         self.tableWidget.setHorizontalHeaderItem(0, QTableWidgetItem('Route'))
-        self.tableWidget.setSelectionMode(QTableView.ExtendedSelection)
+        self.tableWidget.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
 
     # select is list of values to be selected
     def load(self, layer, fieldName, select):
@@ -62,7 +64,7 @@ class LrsSelectionDialog(QDialog, Ui_LrsSelectionDialog):
             value = feature[fieldName]
             values.add(value)
 
-        if field.type() == QVariant.String:
+        if field.type() == QMetaType.Type.QString:
             values = sorted(values, key=lambda s: s.lower() if s != NULL else '')
         else:
             values = sorted(values)
@@ -70,7 +72,7 @@ class LrsSelectionDialog(QDialog, Ui_LrsSelectionDialog):
         for i in range(len(values)):
             strValue = '%s' % values[i]
             item = QTableWidgetItem(strValue)
-            item.setData(Qt.UserRole, values[i])
+            item.setData(Qt.ItemDataRole.UserRole, values[i])
             self.tableWidget.insertRow(i)
             self.tableWidget.setItem(i, 0, item)
             if strValue in select:
@@ -79,5 +81,5 @@ class LrsSelectionDialog(QDialog, Ui_LrsSelectionDialog):
     def selected(self):
         selected = []
         for item in self.tableWidget.selectedItems():
-            selected.append(item.data(Qt.UserRole))
+            selected.append(item.data(Qt.ItemDataRole.UserRole))
         return selected

@@ -37,23 +37,15 @@ PY_FILES = lrsplugin.py lrsdockwidget.py __init__.py
 #EXTRAS = icon.png metadata.txt
 EXTRAS = icon.svg metadata.txt
 
-PACKAGE_FILES = lrs ui metadata.txt __init__.py lrsplugin.py resources_rc.py icon.svg
+PACKAGE_FILES = lrs ui metadata.txt __init__.py lrsplugin.py icon.svg
 
-UI_FILES = ui/ui_lrsdockwidget.py ui/ui_selectiondialog.py
-
-RESOURCE_FILES = resources_rc.py
+# .ui files are loaded at runtime by uic.loadUiType(), nothing to compile
 
 #HELP = help/build/html
 
 default: compile
 
-compile: $(UI_FILES) $(RESOURCE_FILES) 
-
-%_rc.py : %.qrc $(EXTRAS)
-	pyrcc5 -o $*_rc.py  $<
-
-%.py : %.ui
-	pyuic5 -o $@ $<
+compile:
 
 %.qm : %.ts
 	lrelease $<
@@ -132,7 +124,7 @@ transclean:
 	rm -f i18n/*.qm
 
 clean:
-	rm $(UI_FILES) $(RESOURCE_FILES)
+	rm -f ui/ui_lrsdockwidget.py ui/ui_selectiondialog.py resources_rc.py
 
 # build documentation
 #doc: 

@@ -48,13 +48,13 @@ class LrsEvents(QObject):
         fixFields(fieldsList)
         provider.addAttributes(fieldsList)
         if errorFieldName:
-            provider.addAttributes([QgsField(errorFieldName, QVariant.String, "string"), ])
+            provider.addAttributes([QgsField(errorFieldName, QMetaType.Type.QString, "string"), ])
         uri = provider.dataSourceUri()
         # debug('uri: %s' % uri)
 
         outputLayer = QgsVectorLayer(uri, outputName, 'memory')
         if not outputLayer.isValid():
-            QMessageBox.information(self, 'Information', 'Cannot create memory layer with uri %s' % uri)
+            QMessageBox.information(None, 'Information', 'Cannot create memory layer with uri %s' % uri)
 
         checkFields(layer, outputLayer)
 
@@ -65,7 +65,7 @@ class LrsEvents(QObject):
         #        QMessageBox.information(self, 'Information', 'Cannot add attribute %s' % field.name())
 
         # if errorFieldName:
-        #    outputLayer.addAttribute(QgsField(errorFieldName, QVariant.String, "string"))
+        #    outputLayer.addAttribute(QgsField(errorFieldName, QMetaType.Type.QString, "string"))
 
         # outputLayer.commitChanges()
 

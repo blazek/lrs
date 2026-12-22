@@ -19,8 +19,8 @@
  *                                                                         *
  ***************************************************************************/
 """
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QStandardItem
+from qgis.PyQt.QtCore import Qt
+from qgis.PyQt.QtGui import QStandardItem
 from qgis.core import QgsProject
 
 from ..lrs.utils import LrsUnits, PROJECT_PLUGIN_NAME, debug
@@ -34,7 +34,7 @@ class LrsUnitComboManager(LrsComboManagerBase):
 
         for unit in [LrsUnits.METER, LrsUnits.KILOMETER, LrsUnits.FEET, LrsUnits.MILE]:
             item = QStandardItem(LrsUnits.unitName(unit))
-            item.setData(unit, Qt.UserRole)
+            item.setData(unit, Qt.ItemDataRole.UserRole)
             self.model.appendRow(item)
 
         self.reset()
@@ -42,7 +42,7 @@ class LrsUnitComboManager(LrsComboManagerBase):
     def unit(self):
         idx = self.comboList[0].currentIndex()
         if idx != -1:
-            return self.comboList[0].itemData(idx, Qt.UserRole)
+            return self.comboList[0].itemData(idx, Qt.ItemDataRole.UserRole)
         return LrsUnits.UNKNOWN
 
     def writeToProject(self):
@@ -53,7 +53,7 @@ class LrsUnitComboManager(LrsComboManagerBase):
         name = QgsProject.instance().readEntry(PROJECT_PLUGIN_NAME, self.settingsName)[0]
 
         unit = LrsUnits.unitFromName(name)
-        idx = self.comboList[0].findData(unit, Qt.UserRole)
+        idx = self.comboList[0].findData(unit, Qt.ItemDataRole.UserRole)
         #debug( "readFromProject settingsName = %s name = %s idx = %s" % ( self.settingsName, name, idx) )
         if idx != -1:
             for combo in self.comboList:

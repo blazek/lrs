@@ -22,14 +22,11 @@
 import math
 import sys
 
-from PyQt5.QtCore import QVariant
-from PyQt5.QtWidgets import QMessageBox
-
 from qgis.PyQt.QtCore import *
+from qgis.PyQt.QtCore import QMetaType, QVariant
+from qgis.PyQt.QtWidgets import QMessageBox
 from qgis.core import *
-
-from qgis.core import Qgis
-from qgis.core import QgsWkbTypes
+from qgis.core import Qgis, QgsWkbTypes
 
 # name of plugin in project file
 PROJECT_PLUGIN_NAME = "lrs"
@@ -38,7 +35,7 @@ PROJECT_PLUGIN_NAME = "lrs"
 ALL_FEATURES = "all"
 SELECTED_FEATURES = "selected"
 
-QVARIANT_NUMBER_TYPE_LIST = [QVariant.Int, QVariant.UInt, QVariant.LongLong, QVariant.ULongLong, QVariant.Double]
+NUMBER_FIELD_TYPES = [QMetaType.Type.Int, QMetaType.Type.UInt, QMetaType.Type.LongLong, QMetaType.Type.ULongLong, QMetaType.Type.Double]
 
 class LrsUnits():
     METER = 0
@@ -65,7 +62,7 @@ class LrsUnits():
 def debug(msg):
     print("LRSDEBUG: %s" % msg)
     # sys.stdout.flush()  # gives error on Windows if Python console is not open
-    QgsMessageLog.logMessage(msg, 'LRS Plugin', Qgis.Info)
+    QgsMessageLog.logMessage(msg, 'LRS Plugin', Qgis.MessageLevel.Info)
 
 
 # compare 2 doubles
@@ -120,7 +117,7 @@ def pointHash(point):
 
 
 def convertDistanceUnits(distance, qgisUnit, lrsUnit):
-    if qgisUnit == QgsUnitTypes.DistanceMeters:
+    if qgisUnit == Qgis.DistanceUnit.Meters:
         if lrsUnit == LrsUnits.METER:
             return distance
         elif lrsUnit == LrsUnits.KILOMETER:
@@ -129,7 +126,7 @@ def convertDistanceUnits(distance, qgisUnit, lrsUnit):
             return distance * 3.2808399
         elif lrsUnit == LrsUnits.MILE:
             return distance / 1609.344
-    elif qgisUnit == QgsUnitTypes.DistanceFeet:
+    elif qgisUnit == Qgis.DistanceUnit.Feet:
         if lrsUnit == LrsUnits.METER:
             return distance / 3.2808399
         elif lrsUnit == LrsUnits.KILOMETER:
@@ -187,7 +184,7 @@ def offsetPt(point1, point2, offset=0.0):
     offset = offset or 0.0
     x = point2.x() + offset * math.cos(a)
     y = point2.y() + offset * math.sin(a)
-    # threshold = 1e-10 if QgsProject.instance().crs().mapUnits() == QgsUnitTypes.DistanceDegrees else 0.001
+    # threshold = 1e-10 if QgsProject.instance().crs().mapUnits() == Qgis.DistanceUnit.Degrees else 0.001
     # error = f'Suspiciously short segment ({length}).' if length < threshold else None
     # return QgsPointXY(x, y), error
     return QgsPointXY(x, y)
@@ -314,17 +311,17 @@ def getProjectCrs():
 def fixFields(fieldsList):
     for field in fieldsList:
         #debug("fixFields %s %s %s" % (field.name(), field.typeName(), QVariant.typeToName(field.type())))
-        if field.type() == QVariant.String:
+        if field.type() == QMetaType.Type.QString:
             field.setTypeName('string')
-        elif field.type() == QVariant.UInt:
+        elif field.type() == QMetaType.Type.UInt:
             field.setTypeName('int')
-        elif field.type() == QVariant.Int:
+        elif field.type() == QMetaType.Type.Int:
             field.setTypeName('int')
-        elif field.type() == QVariant.LongLong:
+        elif field.type() == QMetaType.Type.LongLong:
             field.setTypeName('int8')
-        elif field.type() == QVariant.ULongLong:
+        elif field.type() == QMetaType.Type.ULongLong:
             field.setTypeName('int8')
-        elif field.type() == QVariant.Double:
+        elif field.type() == QMetaType.Type.Double:
             field.setTypeName('double')
 
         if field.length() < 0:

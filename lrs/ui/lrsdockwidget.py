@@ -19,7 +19,13 @@
  *                                                                         *
  ***************************************************************************/
 """
-from PyQt5.QtCore import QVariant, QCoreApplication
+import os
+
+from qgis.PyQt import uic
+from qgis.PyQt.QtCore import QCoreApplication, QRegularExpression, QUrl
+from qgis.PyQt.QtGui import QColor, QRegularExpressionValidator
+from qgis.PyQt.QtWidgets import QAbstractItemView
+from qgis.core import Qgis
 from qgis.gui import QgsHighlight
 
 from ..lrs.error.lrserrorlayermanager import LrsErrorLayerManager
@@ -41,7 +47,8 @@ from .lrslayercombomanager import LrsLayerComboManager
 from .lrsselectiondialog import *
 from .lrsunitcombomanager import LrsUnitComboManager
 from .lrswidgetmanager import *
-from .ui_lrsdockwidget import Ui_LrsDockWidget
+
+Ui_LrsDockWidget, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), 'ui_lrsdockwidget.ui'))
 
 try:
     import psycopg2
@@ -71,7 +78,8 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         self.qualityLayer = None
         self.qualityLayerManager = None
 
-        self.pluginDir = QFileInfo(QgsApplication.qgisUserDatabaseFilePath()).path() + "/python/plugins/lrs"
+        # plugin root directory (parent of this ui directory)
+        self.pluginDir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
         super(LrsDockWidget, self).__init__(parent)
 
@@ -88,7 +96,7 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         lrsLayerComboList = [self.locateLrsLayerCombo, self.eventsLrsLayerCombo, self.measureLrsLayerCombo]
 
         self.lrsLayerCM = LrsLayerComboManager(lrsLayerComboList,
-                                               geometryType=QgsWkbTypes.LineGeometry,
+                                               geometryType=Qgis.GeometryType.Line,
                                                geometryHasM=True, settingsName='lrsLayerId')
 
         self.lrsLayerCM.layerChanged.connect(self.lrsLayerChanged)
@@ -123,17 +131,17 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         self.eventsRouteFieldCM = LrsFieldComboManager(self.eventsRouteFieldCombo, self.eventsLayerCM,
                                                        settingsName='eventsRouteField')
         self.eventsMeasureStartFieldCM = LrsFieldComboManager(self.eventsMeasureStartFieldCombo, self.eventsLayerCM,
-                                                              types=QVARIANT_NUMBER_TYPE_LIST,
+                                                              types=NUMBER_FIELD_TYPES,
                                                               settingsName='eventsMeasureStartField')
         self.eventsMeasureEndFieldCM = LrsFieldComboManager(self.eventsMeasureEndFieldCombo, self.eventsLayerCM,
-                                                            types=QVARIANT_NUMBER_TYPE_LIST, allowNone=True,
+                                                            types=NUMBER_FIELD_TYPES, allowNone=True,
                                                             settingsName='eventsMeasureEndField')
         # Offset values
         self.eventsOffsetStartFieldCM = LrsFieldComboManager(self.eventsOffsetStartFieldCombo, self.eventsLayerCM,
-                                                              types=QVARIANT_NUMBER_TYPE_LIST, allowNone=True,
+                                                              types=NUMBER_FIELD_TYPES, allowNone=True,
                                                               settingsName='eventsOffsetStartField')
         self.eventsOffsetEndFieldCM = LrsFieldComboManager(self.eventsOffsetEndFieldCombo, self.eventsLayerCM,
-                                                            types=QVARIANT_NUMBER_TYPE_LIST, allowNone=True,
+                                                            types=NUMBER_FIELD_TYPES, allowNone=True,
                                                             settingsName='eventsOffsetEndField')
 
         self.eventsFeaturesSelectCM = LrsComboManager(self.eventsFeaturesSelectCombo, options=(
@@ -144,12 +152,12 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
                                                    defaultValue='LRS events')
         self.eventsErrorFieldWM = LrsWidgetManager(self.eventsErrorFieldLineEdit, settingsName='eventsErrorField',
                                                    defaultValue='lrs_err')
-        validator = QRegExpValidator(QRegExp('[A-Za-z_][A-Za-z0-9_]+'), None)
+        validator = QRegularExpressionValidator(QRegularExpression('[A-Za-z_][A-Za-z0-9_]+'), None)
         self.eventsErrorFieldLineEdit.setValidator(validator)
 
-        self.eventsButtonBox.button(QDialogButtonBox.Ok).clicked.connect(self.createEvents)
-        self.eventsButtonBox.button(QDialogButtonBox.Reset).clicked.connect(self.resetEventsOptionsAndWrite)
-        self.eventsButtonBox.button(QDialogButtonBox.Help).clicked.connect(lambda: self.showHelp('events'))
+        self.eventsButtonBox.button(QDialogButtonBox.StandardButton.Ok).clicked.connect(self.createEvents)
+        self.eventsButtonBox.button(QDialogButtonBox.StandardButton.Reset).clicked.connect(self.resetEventsOptionsAndWrite)
+        self.eventsButtonBox.button(QDialogButtonBox.StandardButton.Help).clicked.connect(lambda: self.showHelp('events'))
         self.eventsLayerCombo.currentIndexChanged.connect(self.resetEventsButtons)
         self.eventsRouteFieldCombo.currentIndexChanged.connect(self.resetEventsButtons)
         self.eventsMeasureStartFieldCombo.currentIndexChanged.connect(self.resetEventsButtons)
@@ -165,7 +173,7 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         self.eventsLayerCM.reload()
 
         # ----------------------- measureTab ---------------------------
-        self.measureLayerCM = LrsLayerComboManager(self.measureLayerCombo, geometryType=QgsWkbTypes.PointGeometry,
+        self.measureLayerCM = LrsLayerComboManager(self.measureLayerCombo, geometryType=Qgis.GeometryType.Point,
                                                    settingsName='measureLayerId')
         self.measureRouteFieldCM = LrsFieldComboManager(self.measureRouteFieldCombo, self.measureLayerCM,
                                                         allowNone=True, settingsName='measureRouteField')
@@ -177,16 +185,16 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         self.measureOutputRouteFieldWM = LrsWidgetManager(self.measureOutputRouteFieldLineEdit,
                                                           settingsName='measureOutputRouteField',
                                                           defaultValue='route')
-        validator = QRegExpValidator(QRegExp('[A-Za-z_][A-Za-z0-9_]+'), None)
+        validator = QRegularExpressionValidator(QRegularExpression('[A-Za-z_][A-Za-z0-9_]+'), None)
         self.measureOutputRouteFieldLineEdit.setValidator(validator)
 
         self.measureMeasureFieldWM = LrsWidgetManager(self.measureMeasureFieldLineEdit,
                                                       settingsName='measureMeasureField', defaultValue='measure')
         self.measureMeasureFieldLineEdit.setValidator(validator)
 
-        self.measureButtonBox.button(QDialogButtonBox.Ok).clicked.connect(self.calculateMeasures)
-        self.measureButtonBox.button(QDialogButtonBox.Reset).clicked.connect(self.resetMeasureOptionsAndWrite)
-        self.measureButtonBox.button(QDialogButtonBox.Help).clicked.connect(lambda: self.showHelp('measures'))
+        self.measureButtonBox.button(QDialogButtonBox.StandardButton.Ok).clicked.connect(self.calculateMeasures)
+        self.measureButtonBox.button(QDialogButtonBox.StandardButton.Reset).clicked.connect(self.resetMeasureOptionsAndWrite)
+        self.measureButtonBox.button(QDialogButtonBox.StandardButton.Help).clicked.connect(lambda: self.showHelp('measures'))
         self.measureLayerCombo.currentIndexChanged.connect(self.resetMeasureButtons)
         self.measureOutputNameLineEdit.textEdited.connect(self.resetMeasureButtons)
         self.measureOutputRouteFieldLineEdit.textEdited.connect(self.resetMeasureButtons)
@@ -198,16 +206,16 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         self.measureLayerCM.reload()
 
         # ------------- genTab -----------------------
-        self.genLineLayerCM = LrsLayerComboManager(self.genLineLayerCombo, geometryType=QgsWkbTypes.LineGeometry,
+        self.genLineLayerCM = LrsLayerComboManager(self.genLineLayerCombo, geometryType=Qgis.GeometryType.Line,
                                                    settingsName='lineLayerId')
         self.genLineRouteFieldCM = LrsFieldComboManager(self.genLineRouteFieldCombo, self.genLineLayerCM,
                                                         settingsName='lineRouteField')
-        self.genPointLayerCM = LrsLayerComboManager(self.genPointLayerCombo, geometryType=QgsWkbTypes.PointGeometry,
+        self.genPointLayerCM = LrsLayerComboManager(self.genPointLayerCombo, geometryType=Qgis.GeometryType.Point,
                                                     settingsName='pointLayerId')
         self.genPointRouteFieldCM = LrsFieldComboManager(self.genPointRouteFieldCombo, self.genPointLayerCM,
                                                          settingsName='pointRouteField')
         self.genPointMeasureFieldCM = LrsFieldComboManager(self.genPointMeasureFieldCombo, self.genPointLayerCM,
-                                                           types=QVARIANT_NUMBER_TYPE_LIST,
+                                                           types=NUMBER_FIELD_TYPES,
                                                            settingsName='pointMeasureField')
 
         self.genMeasureUnitCM = LrsUnitComboManager(self.genMeasureUnitCombo, settingsName='measureUnit',
@@ -240,9 +248,9 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         self.genSelectionModeCombo.currentIndexChanged.connect(self.enableGenerateSelection)
         self.genSelectionButton.clicked.connect(self.openGenerateSelectionDialog)
 
-        self.genButtonBox.button(QDialogButtonBox.Ok).clicked.connect(self.generateLrs)
-        self.genButtonBox.button(QDialogButtonBox.Reset).clicked.connect(self.resetGenerateOptionsAndWrite)
-        self.genButtonBox.button(QDialogButtonBox.Help).clicked.connect(lambda: self.showHelp('calibration'))
+        self.genButtonBox.button(QDialogButtonBox.StandardButton.Ok).clicked.connect(self.generateLrs)
+        self.genButtonBox.button(QDialogButtonBox.StandardButton.Reset).clicked.connect(self.resetGenerateOptionsAndWrite)
+        self.genButtonBox.button(QDialogButtonBox.StandardButton.Help).clicked.connect(lambda: self.showHelp('calibration'))
 
         self.genOutputNameLineEdit.textChanged.connect(self.resetGenButtons)
         self.genCreateOutputButton.setEnabled(False)
@@ -262,11 +270,12 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         self.errorZoomButton.setIcon(QgsApplication.getThemeIcon('/mActionZoomIn.svg'))
         self.errorZoomButton.setText('Zoom')
         self.errorZoomButton.clicked.connect(self.errorZoom)
+        self.errorView.doubleClicked.connect(self.errorDoubleClicked)
         self.errorFilterLineEdit.textChanged.connect(self.errorFilterChanged)
 
         self.addErrorLayersButton.clicked.connect(self.addErrorLayers)
         self.addQualityLayerButton.clicked.connect(self.addQualityLayer)
-        self.errorButtonBox.button(QDialogButtonBox.Help).clicked.connect(lambda: self.showHelp('errors'))
+        self.errorButtonBox.button(QDialogButtonBox.StandardButton.Help).clicked.connect(lambda: self.showHelp('errors'))
 
         # ---------------------------- statistics tab ----------------------------
         # currently not used (did not correspond well to errors)
@@ -275,7 +284,7 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         # ------------------ help tab -------------------------
         # Importing QWebEngineView gives (Qt 5.8.0, PyQt5 5.8.2):
         # ImportError: QtWebEngineWidgets must be imported before a QCoreApplication instance is created
-        # from PyQt5.QtWebEngineWidgets import QWebEngineView
+        # from qgis.PyQt.QtWebEngineWidgets import QWebEngineView
         # self.helpWebEngineView = QWebEngineView(self.helpTab)
 
         # QTextBrowser does not render perfectly all html created by Sphinx -> see help/source/conf.py
@@ -474,12 +483,9 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         return label
 
     def getHelpUrl(self):
-        #return "file:///" + self.pluginDir + "/help/index.html"
-        helpFile = u'file:///{}/help/{}'.format(
-            self.pluginDir,
-            QCoreApplication.translate("LrsDockWidget", "index.html"))
+        helpFile = os.path.join(self.pluginDir, 'help', QCoreApplication.translate("LrsDockWidget", "index.html"))
         # debug('help %s' % helpFile)
-        return helpFile
+        return QUrl.fromLocalFile(helpFile).toString()
 
     def showHelp(self, anchor=None):
         # debug("showHelp anchor = %s" % anchor)
@@ -499,7 +505,7 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
     def resetGenerateButtons(self):
         enabled = self.genLineLayerCombo.currentIndex() != -1 and self.genLineRouteFieldCombo.currentIndex() != -1 and self.genPointLayerCombo.currentIndex() != -1 and self.genPointRouteFieldCombo.currentIndex() != -1 and self.genPointMeasureFieldCombo.currentIndex() != -1
 
-        self.genButtonBox.button(QDialogButtonBox.Ok).setEnabled(enabled)
+        self.genButtonBox.button(QDialogButtonBox.StandardButton.Ok).setEnabled(enabled)
 
     def resetGenerateOptions(self):
         self.genLineLayerCM.reset()
@@ -639,17 +645,17 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
 
         self.sortErrorModel = QSortFilterProxyModel()
         self.sortErrorModel.setFilterKeyColumn(-1)  # all columns
-        self.sortErrorModel.setFilterCaseSensitivity(Qt.CaseInsensitive)
+        self.sortErrorModel.setFilterCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
         self.sortErrorModel.setDynamicSortFilter(True)
         self.sortErrorModel.setSourceModel(self.errorModel)
 
         self.errorView.setModel(self.sortErrorModel)
         self.sortErrorModel.sort(0)
         self.errorView.resizeColumnsToContents()
-        self.errorView.setSelectionBehavior(QAbstractItemView.SelectRows)
-        # Attention, if selectionMode is QTableView.SingleSelection, selection is not
+        self.errorView.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        # Attention, if selectionMode is QAbstractItemView.SelectionMode.SingleSelection, selection is not
         # cleared if deleted row was selected (at least one row is always selected)
-        self.errorView.setSelectionMode(QTableView.SingleSelection)
+        self.errorView.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.errorView.selectionModel().selectionChanged.connect(self.errorSelectionChanged)
 
         self.lrs.updateErrors.connect(self.updateErrors)
@@ -731,6 +737,15 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
             return
         self.errorVisualizer.zoom(error, self.lrs.crs)
 
+    # zoom to double clicked error (index is from sort/filter proxy model)
+    def errorDoubleClicked(self, index):
+        if self.errorModel is None or not index.isValid():
+            return
+        error = self.errorModel.getError(self.sortErrorModel.mapToSource(index))
+        if not error:
+            return
+        self.errorVisualizer.zoom(error, self.lrs.crs)
+
         # add new error layers to map
 
     def addErrorLayers(self):
@@ -739,7 +754,7 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         if self.errorLineLayer is None:
             self.errorLineLayer = LrsErrorLineLayer(self.lrs.crs)
             self.errorLineLayerManager = LrsErrorLayerManager(self.errorLineLayer)
-            self.errorLineLayer.renderer().symbol().setColor(QColor(Qt.red))
+            self.errorLineLayer.renderer().symbol().setColor(QColor(Qt.GlobalColor.red))
             self.resetErrorLineLayer()
             QgsProject.instance().addMapLayers([self.errorLineLayer, ])
             project.writeEntry(PROJECT_PLUGIN_NAME, "errorLineLayerId", self.errorLineLayer.id())
@@ -747,7 +762,7 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         if self.errorPointLayer is None:
             self.errorPointLayer = LrsErrorPointLayer(self.lrs.crs)
             self.errorPointLayerManager = LrsErrorLayerManager(self.errorPointLayer)
-            self.errorPointLayer.renderer().symbol().setColor(QColor(Qt.red))
+            self.errorPointLayer.renderer().symbol().setColor(QColor(Qt.GlobalColor.red))
             self.resetErrorPointLayer()
             QgsProject.instance().addMapLayers([self.errorPointLayer, ])
             project.writeEntry(PROJECT_PLUGIN_NAME, "errorPointLayerId", self.errorPointLayer.id())
@@ -901,7 +916,7 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         self.locateHighlight = QgsHighlight(mapCanvas, QgsGeometry(QgsPoint(self.locatePoint)), layer)
         # highlight point size is hardcoded in QgsHighlight
         self.locateHighlight.setWidth(2)
-        self.locateHighlight.setColor(Qt.yellow)
+        self.locateHighlight.setColor(QColor(Qt.GlobalColor.yellow))
         self.locateHighlight.show()
 
     def clearLocateHighlight(self):
@@ -953,7 +968,7 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
             self.lrsLayer) and self.eventsLayerCombo.currentIndex() != -1 and self.eventsRouteFieldCombo.currentIndex() != -1 and self.eventsMeasureStartFieldCombo.currentIndex() != -1 and bool(
             self.eventsOutputNameLineEdit.text())
 
-        self.eventsButtonBox.button(QDialogButtonBox.Ok).setEnabled(enabled)
+        self.eventsButtonBox.button(QDialogButtonBox.StandardButton.Ok).setEnabled(enabled)
 
     # save settings in project
     def writeEventsOptions(self):
@@ -993,7 +1008,7 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         endOffsetFieldName = self.eventsOffsetEndFieldCM.getFieldName()
         featuresSelect = self.eventsFeaturesSelectCM.value()
         outputName = self.eventsOutputNameLineEdit.text()
-        if not outputName: outputName = self.eventsOutputNameWM.defaultValue()
+        if not outputName: outputName = self.eventsOutputNameWM.defaultValue
         errorFieldName = self.eventsErrorFieldLineEdit.text()
 
         events = LrsEvents(self.lrsLayer, self.eventsProgressBar)
@@ -1023,7 +1038,7 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
             self.measureOutputNameLineEdit.text()) and bool(self.measureOutputRouteFieldLineEdit.text()) and bool(
             self.measureMeasureFieldLineEdit.text())
 
-        self.measureButtonBox.button(QDialogButtonBox.Ok).setEnabled(enabled)
+        self.measureButtonBox.button(QDialogButtonBox.StandardButton.Ok).setEnabled(enabled)
 
     # save settings in project
     def writeMeasureOptions(self):
@@ -1059,7 +1074,7 @@ class LrsDockWidget(QDockWidget, Ui_LrsDockWidget):
         routeFieldName = self.measureRouteFieldCM.getFieldName()
         threshold = self.measureThresholdSpin.value()
         outputName = self.measureOutputNameLineEdit.text()
-        if not outputName: outputName = self.measureOutputNameWM.defaultValue()
+        if not outputName: outputName = self.measureOutputNameWM.defaultValue
         outputRouteFieldName = self.measureOutputRouteFieldLineEdit.text()
         measureFieldName = self.measureMeasureFieldLineEdit.text()
 

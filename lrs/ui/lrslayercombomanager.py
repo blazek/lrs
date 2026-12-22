@@ -19,9 +19,9 @@
  *                                                                         *
  ***************************************************************************/
 """
-from PyQt5.QtCore import pyqtSignal, Qt, QModelIndex
-from PyQt5.QtGui import QStandardItem
-from qgis.core import QgsMapLayer, QgsProject, QgsWkbTypes
+from qgis.PyQt.QtCore import pyqtSignal, Qt
+from qgis.PyQt.QtGui import QStandardItem
+from qgis.core import Qgis, QgsMapLayer, QgsProject, QgsWkbTypes
 
 from ..lrs.utils import debug
 from .lrscombomanagerbase import LrsComboManagerBase
@@ -32,7 +32,7 @@ class LrsLayerComboManager(LrsComboManagerBase):
 
     def __init__(self, comboOrList, **kwargs):
         super(LrsLayerComboManager, self).__init__(comboOrList, **kwargs)
-        self.geometryType = kwargs.get('geometryType', None)  # QgsWkbTypes.GeometryType
+        self.geometryType = kwargs.get('geometryType', None)  # Qgis.GeometryType
         self.geometryHasM = kwargs.get('geometryHasM', False)  # has measure
 
         self.connectCombos()  # connect to this class method
@@ -55,7 +55,7 @@ class LrsLayerComboManager(LrsComboManagerBase):
     def layerId(self):
         idx = self.comboList[0].currentIndex()
         if idx != -1:
-            return self.comboList[0].itemData(idx, Qt.UserRole)
+            return self.comboList[0].itemData(idx, Qt.ItemDataRole.UserRole)
         return None
 
     def getLayer(self):
@@ -77,7 +77,7 @@ class LrsLayerComboManager(LrsComboManagerBase):
         # layers = []
         # for layer in QgsProject.instance().mapLayers().values():
         #     print(layer)
-        #     if layer.type() != QgsMapLayer.VectorLayer:
+        #     if layer.type() != Qgis.LayerType.Vector:
         #         continue
         #     if self.geometryType is not None and layer.geometryType() != self.geometryType:
         #         continue
@@ -87,7 +87,7 @@ class LrsLayerComboManager(LrsComboManagerBase):
 
         # delete removed layers
         for i in range(self.model.rowCount() - 1, -1, -1):
-            lid = self.model.item(i).data(Qt.UserRole)
+            lid = self.model.item(i).data(Qt.ItemDataRole.UserRole)
             if lid not in QgsProject.instance().mapLayers().keys():
                 # debug("canvasLayersChanged remove lid = %s" % lid)
                 self.model.removeRows(i, 1)
@@ -95,23 +95,21 @@ class LrsLayerComboManager(LrsComboManagerBase):
         # add new layers
         for layer in QgsProject.instance().mapLayers().values():
             # print(layer)
-            if layer.type() != QgsMapLayer.VectorLayer:
+            if layer.type() != Qgis.LayerType.Vector:
                 continue
             if self.geometryType is not None and layer.geometryType() != self.geometryType:
                 continue
             if self.geometryHasM and not QgsWkbTypes.hasM(layer.wkbType()):
                 continue
 
-            start = self.model.index(0, 0, QModelIndex())
-            indexes = self.model.match(start, Qt.UserRole, layer.id(), Qt.MatchFixedString)
-            if len(indexes) == 0:  # add new
+            # exact match on layer id (QStandardItemModel.match() flags were passed as 'hits' before)
+            item = self.findItemByData(layer.id())
+            if item is None:  # add new
                 item = QStandardItem(layer.name())
-                item.setData(layer.id(), Qt.UserRole)
+                item.setData(layer.id(), Qt.ItemDataRole.UserRole)
                 self.model.appendRow(item)
                 layer.nameChanged.connect(self.canvasLayersChanged)
             else:  # update text
-                index = indexes[0]
-                item = self.model.item(index.row(), index.column())
                 item.setText(layer.name())
 
         self.proxy.sort(0)

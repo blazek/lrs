@@ -19,7 +19,7 @@
  *                                                                         *
  ***************************************************************************/
 """
-from PyQt5.QtCore import QVariant
+from qgis.PyQt.QtCore import QMetaType
 from qgis.core import QgsFields, QgsField
 
 
@@ -28,14 +28,14 @@ class LrsQualityFields(QgsFields):
         super(LrsQualityFields, self).__init__()
 
         fields = [
-            QgsField('route', QVariant.String, "string"),
-            QgsField('m_from', QVariant.Double, "double"),
-            QgsField('m_to', QVariant.Double, "double"),
-            QgsField('m_len', QVariant.Double, "double"),
-            QgsField('len', QVariant.Double, "double"),
-            QgsField('err_abs', QVariant.Double, "double"),
-            QgsField('err_rel', QVariant.Double, "double"),
-            QgsField('err_perc', QVariant.Double, "double"),  # relative in percents
+            QgsField('route', QMetaType.Type.QString, "string"),
+            QgsField('m_from', QMetaType.Type.Double, "double"),
+            QgsField('m_to', QMetaType.Type.Double, "double"),
+            QgsField('m_len', QMetaType.Type.Double, "double"),
+            QgsField('len', QMetaType.Type.Double, "double"),
+            QgsField('err_abs', QMetaType.Type.Double, "double"),
+            QgsField('err_rel', QMetaType.Type.Double, "double"),
+            QgsField('err_perc', QMetaType.Type.Double, "double"),  # relative in percents
         ]
         for field in fields:
             self.append(field)
